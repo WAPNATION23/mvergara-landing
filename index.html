@@ -345,84 +345,48 @@
           </div>
 
           <div class="lg:col-span-6">
-            <div class="flex flex-col items-center gap-12 sm:flex-row sm:items-center sm:justify-center lg:gap-10">
-              <figure class="reveal relative isolate w-full max-w-[290px] shrink-0 sm:max-w-[326px]" style="--delay: 120ms">
-                <div class="absolute inset-0 -z-10 translate-x-4 translate-y-4 border border-stone-300" aria-hidden="true"></div>
+            <figure class="reveal relative isolate mx-auto w-full max-w-[290px] sm:max-w-[326px]" style="--delay: 120ms">
+              <div class="absolute inset-0 -z-10 translate-x-4 translate-y-4 border border-stone-300" aria-hidden="true"></div>
 
-                <div id="video-frame" class="relative aspect-[9/16] max-h-[580px] w-full overflow-hidden rounded-sm bg-ink-900 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.5)]">
-                  <video
-                    id="obra-video"
-                    class="absolute inset-0 h-full w-full object-cover"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                    poster="https://images.unsplash.com/photo-1631248055158-edec7a3c072b?auto=format&fit=crop&w=652&h=1160&q=70"
-                    aria-label="Video de obra: antes y después de cielos modulares, iluminación y habilitación comercial"
+              <div id="video-frame" class="relative aspect-[9/16] max-h-[580px] w-full overflow-hidden rounded-sm bg-ink-900 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.5)]">
+                <video
+                  id="obra-video"
+                  class="absolute inset-0 h-full w-full object-cover"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Video corporativo MVergara Ingeniería y Construcción"
+                >
+                  <source src="video-obra.mp4" type="video/mp4" />
+                </video>
+
+                <div id="video-fallback" class="absolute inset-0 bg-ink-900" hidden></div>
+
+                <div class="absolute inset-x-4 bottom-4 flex justify-end gap-1.5">
+                  <button
+                    id="video-play"
+                    type="button"
+                    class="grid h-10 w-10 place-items-center rounded-sm bg-black/50 text-white transition hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    aria-label="Pausar video"
                   >
-                    <source src="video-obra.mp4" type="video/mp4" />
-                  </video>
-
-                  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/80 to-transparent"></div>
-
-                  <span class="absolute left-0 top-5 bg-ink-900 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">Registro de obra</span>
-
-                  <div id="video-fallback" class="absolute inset-x-5 top-1/2 -translate-y-1/2 bg-black/70 p-4 text-center text-sm leading-relaxed text-white" hidden>
-                    Video de obra en preparación. Revise nuestro trabajo reciente en
-                    <a href="https://instagram.com/mvergara.ing" target="_blank" rel="noopener" class="font-semibold text-brand-500 underline">@mvergara.ing</a>.
-                  </div>
-
-                  <div class="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
-                    <div class="text-white">
-                      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-300">Antes y después</p>
-                      <p class="mt-0.5 font-display text-[15px] font-semibold leading-snug">Cielos modulares e iluminación</p>
-                    </div>
-                    <div class="flex shrink-0 gap-1.5">
-                      <button
-                        id="video-play"
-                        type="button"
-                        class="grid h-10 w-10 place-items-center rounded-sm bg-white/15 text-white transition hover:bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        aria-label="Pausar video"
-                      >
-                        <svg class="icon h-4 w-4" data-pause><use href="#i-pause" /></svg>
-                        <svg class="icon h-4 w-4" data-play hidden><use href="#i-play" /></svg>
-                      </button>
-                      <button
-                        id="video-sound"
-                        type="button"
-                        class="grid h-10 w-10 place-items-center rounded-sm bg-brand-600 text-white transition hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        aria-label="Activar sonido"
-                        aria-pressed="false"
-                      >
-                        <svg class="icon h-4 w-4" data-muted><use href="#i-volume-off" /></svg>
-                        <svg class="icon h-4 w-4" data-unmuted hidden><use href="#i-volume-on" /></svg>
-                      </button>
-                    </div>
-                  </div>
+                    <svg class="icon h-4 w-4" data-pause><use href="#i-pause" /></svg>
+                    <svg class="icon h-4 w-4" data-play hidden><use href="#i-play" /></svg>
+                  </button>
+                  <button
+                    id="video-sound"
+                    type="button"
+                    class="grid h-10 w-10 place-items-center rounded-sm bg-brand-600 text-white transition hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    aria-label="Activar sonido"
+                    aria-pressed="false"
+                  >
+                    <svg class="icon h-4 w-4" data-muted><use href="#i-volume-off" /></svg>
+                    <svg class="icon h-4 w-4" data-unmuted hidden><use href="#i-volume-on" /></svg>
+                  </button>
                 </div>
-                <figcaption class="sr-only">Registro de terminaciones: cielos modulares, iluminación técnica y habilitación comercial.</figcaption>
-              </figure>
-
-              <ul class="w-full max-w-sm space-y-7 sm:max-w-[240px]">
-                <li class="reveal border-l-2 border-brand-600 pl-4" style="--delay: 200ms">
-                  <h3 class="font-display text-[15px] font-semibold text-ink-900">Cielos modulares nivelados</h3>
-                  <p class="mt-1 text-sm leading-relaxed">Perfilería alineada y palmetas sin deformaciones ni descuadres.</p>
-                </li>
-                <li class="reveal border-l-2 border-stone-300 pl-4" style="--delay: 260ms">
-                  <h3 class="font-display text-[15px] font-semibold text-ink-900">Iluminación técnica integrada</h3>
-                  <p class="mt-1 text-sm leading-relaxed">Luminarias LED distribuidas según el uso de cada recinto.</p>
-                </li>
-                <li class="reveal border-l-2 border-stone-300 pl-4" style="--delay: 320ms">
-                  <h3 class="font-display text-[15px] font-semibold text-ink-900">Habilitación llave en mano</h3>
-                  <p class="mt-1 text-sm leading-relaxed">Desde el desarme hasta la entrega operativa del local.</p>
-                </li>
-                <li class="reveal border-l-2 border-stone-300 pl-4" style="--delay: 380ms">
-                  <h3 class="font-display text-[15px] font-semibold text-ink-900">Entrega limpia y documentada</h3>
-                  <p class="mt-1 text-sm leading-relaxed">Recepción con registro fotográfico y control de calidad.</p>
-                </li>
-              </ul>
-            </div>
+              </div>
+            </figure>
           </div>
         </div>
       </section>
@@ -438,7 +402,7 @@
               </h2>
             </div>
             <p class="reveal text-base leading-relaxed lg:col-span-5" style="--delay: 120ms">
-              Coordinamos visitas técnicas, cuadrillas y supervisión según la ubicación del proyecto. Esta maqueta muestra la cobertura de trabajo; las fotografías de obras reales se incorporarán en la siguiente etapa.
+              Coordinamos visitas técnicas, cuadrillas y supervisión según la ubicación del proyecto.
             </p>
           </div>
 
@@ -672,7 +636,7 @@
               <h2 class="reveal mt-4 font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-[2.6rem]" style="--delay: 60ms">Galería de Obras y Terminaciones</h2>
             </div>
             <p class="reveal text-base leading-relaxed text-stone-400 lg:col-span-5" style="--delay: 120ms">
-              Del desarme y la obra gruesa a la entrega final. Las imágenes actuales son referenciales; se reemplazarán por el registro fotográfico real de obras MVergara.
+              Del desarme y la obra gruesa a la entrega final.
             </p>
           </div>
 
@@ -979,7 +943,7 @@
       <div class="border-t border-white/10">
         <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© 2026 MVergara Ingeniería y Construcción. Todos los derechos reservados.</p>
-          <p>Chillán, Ñuble · Maqueta corporativa</p>
+          <p>Chillán · Región de Ñuble · Chile</p>
         </div>
       </div>
     </footer>
