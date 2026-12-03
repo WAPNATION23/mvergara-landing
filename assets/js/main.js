@@ -4,6 +4,23 @@ const CONFIG = {
   email: "",
 };
 
+/* ---------- Page loader ---------- */
+const pageLoader = document.getElementById("page-loader");
+const hideLoader = () => {
+  if (!pageLoader || pageLoader.classList.contains("is-done")) return;
+  pageLoader.classList.add("is-done");
+  document.body.classList.remove("is-loading");
+  window.setTimeout(() => pageLoader.remove(), 500);
+};
+const loaderStarted = performance.now();
+const finishLoader = () => {
+  const wait = Math.max(0, 700 - (performance.now() - loaderStarted));
+  window.setTimeout(hideLoader, wait);
+};
+if (document.readyState === "complete") finishLoader();
+else window.addEventListener("load", finishLoader, { once: true });
+window.setTimeout(hideLoader, 3500);
+
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
