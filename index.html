@@ -64,7 +64,13 @@
         transition: opacity 0.4s ease, visibility 0.4s ease;
       }
       #page-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
-      #page-loader img { width: min(220px, 68vw); height: auto; display: block; }
+      #page-loader img {
+        width: min(420px, 88vw);
+        height: auto;
+        max-height: min(52vh, 320px);
+        object-fit: contain;
+        display: block;
+      }
       #page-loader .page-loader__bar {
         width: min(140px, 40vw);
         height: 2px;
@@ -121,10 +127,10 @@
           src="assets/logos/logo-completo-web.png"
           alt="MVergara Ingeniería y Construcción"
           class="page-loader__logo"
-          width="220"
-          height="124"
+          width="960"
+          height="519"
           fetchpriority="high"
-          style="width:min(220px,68vw);height:auto;margin:0 auto"
+          style="width:min(420px,88vw);height:auto;max-height:min(52vh,320px);object-fit:contain;margin:0 auto"
         />
         <div class="page-loader__bar" aria-hidden="true"><span></span></div>
       </div>
@@ -210,8 +216,8 @@
             src="assets/logos/logo-completo-web.png"
             alt="MVergara Ingeniería y Construcción"
             class="brand-logo"
-            height="68"
-            width="196"
+            height="519"
+            width="960"
             fetchpriority="high"
           />
         </a>

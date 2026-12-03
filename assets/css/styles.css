@@ -44,8 +44,10 @@ body.is-loading {
 }
 
 .page-loader__logo {
-  width: min(260px, 68vw);
+  width: min(420px, 88vw);
   height: auto;
+  max-height: min(52vh, 320px);
+  object-fit: contain;
 }
 
 .page-loader__bar {
