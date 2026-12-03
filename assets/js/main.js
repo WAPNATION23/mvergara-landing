@@ -14,42 +14,31 @@ document.querySelectorAll("[data-wa]").forEach((link) => {
   link.rel = "noopener";
 });
 
-/* ---------- Header + floating WhatsApp ---------- */
+/* ---------- Header shadow ---------- */
 const header = document.getElementById("site-header");
-const waFloat = document.getElementById("wa-float");
-
-const onScroll = () => {
-  const y = window.scrollY;
-  header.classList.toggle("is-scrolled", y > 8);
-  waFloat.classList.toggle("is-hidden", y < 400);
-};
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
-/* ---------- Mobile menu ---------- */
+/* ---------- Off-canvas menu ---------- */
 const menuToggle = document.getElementById("menu-toggle");
-const mobileMenu = document.getElementById("mobile-menu");
+const menu = document.getElementById("site-menu");
 
 const setMenu = (open) => {
-  mobileMenu.hidden = !open;
+  menu.classList.toggle("is-open", open);
+  menu.inert = !open;
+  document.body.classList.toggle("menu-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  menuToggle.querySelector("[data-icon-open]").toggleAttribute("hidden", open);
-  menuToggle.querySelector("[data-icon-close]").toggleAttribute("hidden", !open);
+  if (open) menu.querySelector(".nav-link").focus({ preventScroll: true });
+  else menuToggle.focus({ preventScroll: true });
 };
 
-menuToggle.addEventListener("click", () => setMenu(mobileMenu.hidden));
-mobileMenu.addEventListener("click", (e) => {
-  if (e.target.closest("a")) setMenu(false);
+menuToggle.addEventListener("click", () => setMenu(true));
+menu.addEventListener("click", (e) => {
+  if (e.target.closest("[data-menu-close], a")) setMenu(false);
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !mobileMenu.hidden) {
-    setMenu(false);
-    menuToggle.focus();
-  }
-});
-window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
-  if (e.matches) setMenu(false);
+  if (e.key === "Escape" && menu.classList.contains("is-open")) setMenu(false);
 });
 
 /* ---------- Active nav link ---------- */
