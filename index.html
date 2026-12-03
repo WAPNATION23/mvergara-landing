@@ -51,6 +51,39 @@
       };
     </script>
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <style>
+      /* Critical: keep splash as overlay even if styles.css is delayed */
+      body.is-loading { overflow: hidden; }
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      #page-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #page-loader img { width: min(220px, 68vw); height: auto; display: block; }
+      #page-loader .page-loader__bar {
+        width: min(140px, 40vw);
+        height: 2px;
+        margin: 1.5rem auto 0;
+        overflow: hidden;
+        background: #e7e5e4;
+      }
+      #page-loader .page-loader__bar > span {
+        display: block;
+        height: 100%;
+        width: 40%;
+        background: #ff9800;
+        animation: page-loader-slide 1s ease-in-out infinite;
+      }
+      @keyframes page-loader-slide {
+        from { transform: translateX(-120%); }
+        to { transform: translateX(280%); }
+      }
+    </style>
 
     <script type="application/ld+json">
       {
@@ -83,18 +116,38 @@
 
   <body class="is-loading bg-white font-sans text-stone-600 antialiased">
     <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Cargando MVergara Ingeniería y Construcción">
-      <div class="page-loader__inner">
+      <div class="page-loader__inner" style="text-align:center;padding:1.5rem">
         <img
           src="assets/logos/logo-completo-web.png"
           alt="MVergara Ingeniería y Construcción"
           class="page-loader__logo"
-          width="260"
-          height="146"
+          width="220"
+          height="124"
           fetchpriority="high"
+          style="width:min(220px,68vw);height:auto;margin:0 auto"
         />
         <div class="page-loader__bar" aria-hidden="true"><span></span></div>
       </div>
     </div>
+    <script>
+      (function () {
+        var loader = document.getElementById("page-loader");
+        if (!loader) return;
+        var done = false;
+        var hide = function () {
+          if (done) return;
+          done = true;
+          loader.classList.add("is-done");
+          document.body.classList.remove("is-loading");
+          setTimeout(function () {
+            if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+          }, 450);
+        };
+        if (document.readyState === "complete") setTimeout(hide, 650);
+        else window.addEventListener("load", function () { setTimeout(hide, 650); }, { once: true });
+        setTimeout(hide, 2800);
+      })();
+    </script>
 
     <!-- Lucide icon sprite -->
     <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
@@ -151,14 +204,14 @@
 
     <!-- ============ HEADER ============ -->
     <header id="site-header" class="sticky top-0 z-50 border-b border-stone-200 bg-white transition-shadow duration-300">
-      <div class="header-bar mx-auto flex h-[88px] max-w-7xl items-center justify-between gap-3 px-4 sm:h-[96px] sm:gap-4 sm:px-8">
-        <a href="#inicio" class="flex shrink-0 items-center py-2" aria-label="MVergara Ingeniería y Construcción, ir al inicio">
+      <div class="header-bar mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:h-[80px] sm:gap-4 sm:px-8">
+        <a href="#inicio" class="flex shrink-0 items-center py-1" aria-label="MVergara Ingeniería y Construcción, ir al inicio">
           <img
             src="assets/logos/logo-completo-web.png"
             alt="MVergara Ingeniería y Construcción"
             class="brand-logo"
-            height="76"
-            width="135"
+            height="68"
+            width="196"
             fetchpriority="high"
           />
         </a>
@@ -209,7 +262,7 @@
     <div id="site-menu" class="drawer fixed inset-0 z-[60]" inert>
       <div class="drawer__overlay absolute inset-0 bg-black/60" data-menu-close></div>
       <nav class="drawer__panel absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ink-950 text-white" aria-label="Navegación principal">
-        <div class="flex h-[88px] shrink-0 items-center justify-between border-b border-white/10 px-6 sm:h-[96px] sm:px-8">
+        <div class="flex h-[72px] shrink-0 items-center justify-between border-b border-white/10 px-6 sm:h-[80px] sm:px-8">
           <img src="assets/logos/logo-completo-web.png" alt="MVergara" class="h-14 w-auto rounded-sm bg-white object-contain px-2 py-1" width="70" height="56" />
           <button type="button" data-menu-close class="grid h-12 w-12 place-items-center rounded-sm border border-white/20 transition hover:border-white" aria-label="Cerrar menú">
             <svg class="icon h-5 w-5"><use href="#i-x" /></svg>
@@ -304,7 +357,7 @@
       </section>
 
       <!-- ============ NOSOTROS + VIDEO ============ -->
-      <section id="nosotros" class="scroll-mt-[88px] bg-white py-20 sm:scroll-mt-[96px] sm:py-24 lg:py-32">
+      <section id="nosotros" class="scroll-mt-[72px] bg-white py-20 sm:scroll-mt-[80px] sm:py-24 lg:py-32">
         <div class="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
           <div class="lg:col-span-6">
             <p class="reveal text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Nosotros</p>
@@ -402,7 +455,7 @@
       </section>
 
       <!-- ============ COBERTURA ============ -->
-      <section id="cobertura" class="scroll-mt-[88px] sm:scroll-mt-[96px] border-y border-stone-200 bg-white py-20 sm:py-24 lg:py-28">
+      <section id="cobertura" class="scroll-mt-[72px] sm:scroll-mt-[80px] border-y border-stone-200 bg-white py-20 sm:py-24 lg:py-28">
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
           <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-7">
@@ -447,7 +500,7 @@
       </section>
 
       <!-- ============ SERVICIOS ============ -->
-      <section id="servicios" class="scroll-mt-[88px] sm:scroll-mt-[96px] bg-stone-100 py-20 sm:py-24 lg:py-32">
+      <section id="servicios" class="scroll-mt-[72px] sm:scroll-mt-[80px] bg-stone-100 py-20 sm:py-24 lg:py-32">
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
           <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-7">
@@ -518,7 +571,7 @@
       </section>
 
       <!-- ============ CLIENTES ============ -->
-      <section id="clientes" class="scroll-mt-[88px] sm:scroll-mt-[96px] bg-white py-20 sm:py-24 lg:py-32">
+      <section id="clientes" class="scroll-mt-[72px] sm:scroll-mt-[80px] bg-white py-20 sm:py-24 lg:py-32">
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
           <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-8">
@@ -638,7 +691,7 @@
       </section>
 
       <!-- ============ GALERÍA DE OBRAS ============ -->
-      <section id="obras" class="scroll-mt-[88px] sm:scroll-mt-[96px] bg-ink-900 py-20 text-white sm:py-24 lg:py-32">
+      <section id="obras" class="scroll-mt-[72px] sm:scroll-mt-[80px] bg-ink-900 py-20 text-white sm:py-24 lg:py-32">
         <div class="mx-auto max-w-7xl px-5 sm:px-8">
           <div>
             <p class="reveal text-xs font-semibold uppercase tracking-[0.2em] text-brand-500">Obras</p>
@@ -780,7 +833,7 @@
       </section>
 
       <!-- ============ CONTACTO ============ -->
-      <section id="contacto" class="scroll-mt-[88px] sm:scroll-mt-[96px] bg-stone-100 py-20 sm:py-24 lg:py-32">
+      <section id="contacto" class="scroll-mt-[72px] sm:scroll-mt-[80px] bg-stone-100 py-20 sm:py-24 lg:py-32">
         <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
             <p class="reveal text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Contacto</p>

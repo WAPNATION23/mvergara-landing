@@ -80,24 +80,24 @@ body.is-loading {
 }
 
 .brand-logo {
-  width: min(188px, 52vw);
+  width: min(148px, 42vw);
   height: auto;
-  max-height: 4.15rem;
+  max-height: 3.5rem;
   object-fit: contain;
   object-position: left center;
 }
 
 @media (min-width: 640px) {
   .brand-logo {
-    width: 236px;
-    max-height: 4.75rem;
+    width: 172px;
+    max-height: 3.85rem;
   }
 }
 
 @media (min-width: 1024px) {
   .brand-logo {
-    width: 280px;
-    max-height: 5.35rem;
+    width: 196px;
+    max-height: 4.25rem;
   }
 }
 
@@ -281,7 +281,7 @@ select.field {
   }
 
   #inicio {
-    min-height: calc(100svh - 7rem);
+    min-height: calc(100svh - 5.5rem);
   }
 }
 
