@@ -8,8 +8,8 @@ html {
 }
 
 ::selection {
-  background: #ea580c;
-  color: #fff;
+  background: #ff9800;
+  color: #111;
 }
 
 body.menu-open {

@@ -258,7 +258,7 @@ const buildMessage = () => {
   ]
     .filter(([, value]) => value && value.trim())
     .map(([label, value]) => `*${label}:* ${value.trim()}`);
-  return ["Hola MVergara Ing & Construcción, quisiera cotizar un proyecto.", "", ...fields].join("\n");
+  return ["Hola MVergara Ingeniería y Construcción, quisiera cotizar un proyecto.", "", ...fields].join("\n");
 };
 
 const validate = () => {
