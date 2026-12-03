@@ -64,10 +64,11 @@
         transition: opacity 0.4s ease, visibility 0.4s ease;
       }
       #page-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #page-loader .page-loader__inner { width: min(480px, calc(100vw - 32px)); max-width: 100%; box-sizing: border-box; }
       #page-loader img {
-        width: min(420px, 88vw);
+        width: 100%;
         height: auto;
-        max-height: min(52vh, 320px);
+        max-width: 100%;
         object-fit: contain;
         display: block;
       }
@@ -122,15 +123,13 @@
 
   <body class="is-loading bg-white font-sans text-stone-600 antialiased">
     <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Cargando MVergara Ingeniería y Construcción">
-      <div class="page-loader__inner" style="text-align:center;padding:1.5rem">
+      <div class="page-loader__inner" style="text-align:center;width:min(480px,calc(100vw - 32px));max-width:100%;box-sizing:border-box">
         <img
-          src="assets/logos/logo-completo-web.png"
+          src="assets/logos/logo-marca.png"
           alt="MVergara Ingeniería y Construcción"
           class="page-loader__logo"
-          width="960"
-          height="519"
           fetchpriority="high"
-          style="width:min(420px,88vw);height:auto;max-height:min(52vh,320px);object-fit:contain;margin:0 auto"
+          style="width:100%;height:auto;max-width:100%;display:block"
         />
         <div class="page-loader__bar" aria-hidden="true"><span></span></div>
       </div>
@@ -213,11 +212,9 @@
       <div class="header-bar mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:h-[80px] sm:gap-4 sm:px-8">
         <a href="#inicio" class="flex shrink-0 items-center py-1" aria-label="MVergara Ingeniería y Construcción, ir al inicio">
           <img
-            src="assets/logos/logo-completo-web.png"
+            src="assets/logos/logo-marca.png"
             alt="MVergara Ingeniería y Construcción"
             class="brand-logo"
-            height="519"
-            width="960"
             fetchpriority="high"
           />
         </a>
@@ -269,7 +266,7 @@
       <div class="drawer__overlay absolute inset-0 bg-black/60" data-menu-close></div>
       <nav class="drawer__panel absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ink-950 text-white" aria-label="Navegación principal">
         <div class="flex h-[72px] shrink-0 items-center justify-between border-b border-white/10 px-6 sm:h-[80px] sm:px-8">
-          <img src="assets/logos/logo-completo-web.png" alt="MVergara" class="h-14 w-auto rounded-sm bg-white object-contain px-2 py-1" width="70" height="56" />
+          <img src="assets/logos/logo-marca.png" alt="MVergara" class="h-16 w-auto rounded-sm bg-white object-contain" />
           <button type="button" data-menu-close class="grid h-12 w-12 place-items-center rounded-sm border border-white/20 transition hover:border-white" aria-label="Cerrar menú">
             <svg class="icon h-5 w-5"><use href="#i-x" /></svg>
           </button>
@@ -950,7 +947,7 @@
       <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-12">
         <div class="lg:col-span-4">
           <a href="#inicio" class="inline-flex bg-white px-4 py-3" aria-label="MVergara Ingeniería y Construcción, ir al inicio">
-            <img src="assets/logos/logo-completo-web.png" alt="MVergara Ingeniería y Construcción" class="h-20 w-auto object-contain sm:h-24" height="96" loading="lazy" />
+            <img src="assets/logos/logo-marca.png" alt="MVergara Ingeniería y Construcción" class="h-20 w-auto object-contain sm:h-24" loading="lazy" />
           </a>
           <p class="mt-6 max-w-sm text-sm leading-relaxed">
             Ingeniería y Construcción. Obras comerciales, habitacionales y civiles para mandantes públicos y privados.
