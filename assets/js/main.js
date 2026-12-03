@@ -128,12 +128,13 @@ if (video) {
   };
 
   const showFallback = () => {
-    fallback.hidden = false;
-    playBtn.hidden = true;
-    soundBtn.hidden = true;
+    if (fallback) fallback.hidden = false;
+    if (playBtn) playBtn.hidden = true;
+    if (soundBtn) soundBtn.hidden = true;
   };
 
-  video.querySelector("source").addEventListener("error", showFallback);
+  video.addEventListener("error", showFallback);
+  video.querySelector("source")?.addEventListener("error", showFallback);
   if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showFallback();
 
   playBtn.addEventListener("click", () => {
